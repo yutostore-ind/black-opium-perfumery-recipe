@@ -9,6 +9,8 @@ const entry = "Black Opium-inspired kitchen perfume (30.0 g, 20% fragrance)\nUse
 if (entry.length < 1 || entry.length > MAX_ENTRY_CHARS || !entry.trim()) {
   throw new Error(`entry must be 1-${MAX_ENTRY_CHARS} characters, got ${entry.length}`);
 }
+for (const note of ["black coffee","vanilla","jasmine","orange blossom","pear","pink pepper","patchouli","cedar","Total 30.0 g","Patch test"]) { if (!entry.includes(note)) throw new Error(`entry missing: ${note}`); }
+const grams=[24.0,1.5,1.2,0.9,0.8,0.6,0.4,0.3,0.3]; if (Math.abs(grams.reduce((a,b)=>a+b,0)-30.0)>1e-9) throw new Error("grams must total 30.0 g");
 const output = process.env.ENTRY_OUTPUT ?? "/output/entry.txt";
 mkdirSync(dirname(output), { recursive: true });
 writeFileSync(output, entry, "utf8");
